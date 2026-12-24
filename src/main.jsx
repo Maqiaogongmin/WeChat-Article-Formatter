@@ -61,7 +61,6 @@ function App() {
   const [loadedLibrary, setLibrary] = useState(null);
   const [split, setSplit] = useState(43);
   const [{ themes: tab, preview: view, pane: mobilePane, themeOpen, darkPreview }, setViewOptions] = useState(readView);
-  const [themeLimit, setThemeLimit] = useState(visibleRows);
   const [historyLimit, setHistoryLimit] = useState(visibleRows);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [deleteArticleId, setDeleteArticleId] = useState(null);
@@ -399,13 +398,13 @@ function App() {
           </header>
           <div className="theme-tools">
             <div className="switcher theme-tabs" aria-label="筛选主题">
-              {Object.entries(tabs).map(([key, label]) => <button key={key} aria-pressed={key === tab} onClick={() => { setThemeLimit(visibleRows); updateView({ themes: key }); }}>{label}</button>)}
+              {Object.entries(tabs).map(([key, label]) => <button key={key} aria-pressed={key === tab} onClick={() => updateView({ themes: key })}>{label}</button>)}
             </div>
             <button className="btn customize" onClick={startStudio}><SlidersHorizontal size={15} />调整主题</button>
           </div>
           <div className="theme-list">
             {!loadedLibrary && <div className="theme-skeleton" role="status" aria-label="正在加载主题">{Array.from({ length: visibleRows }, (_, index) => <span key={index} />)}</div>}
-            {filteredThemes.slice(0, themeLimit).map(theme => <div key={theme.id} className={'theme-row' + (activeId === theme.id ? ' selected' : '')}>
+            {filteredThemes.map(theme => <div key={theme.id} className={'theme-row' + (activeId === theme.id ? ' selected' : '')}>
               <button className="theme-select" onClick={() => selectTheme(theme.id)} aria-pressed={activeId === theme.id}>
                 <span aria-hidden="true" className="swatch" style={{ backgroundColor: theme.swatch }} />
                 <span>{theme.name}</span>
@@ -416,7 +415,6 @@ function App() {
                 aria-pressed={favorites.includes(theme.id)} onClick={() => toggleFavorite(theme.id)}><Star size={17} /></button>
             </div>)}
             {loadedLibrary && tab !== 'all' && !filteredThemes.length && <p className="empty-note">{tab === 'favorites' ? '收藏的主题会显示在这里。' : '保存的自定义主题会显示在这里。'}</p>}
-            {filteredThemes.length > themeLimit && <button className="btn more-rows" onClick={() => setThemeLimit(limit => limit + visibleRows)}>显示更多主题</button>}
             {library.errors.length > 0 && <details className="library-empty"><summary>{library.errors.length} 个主题无法读取</summary>{library.errors.map(error => <p key={error}>{error}</p>)}</details>}
           </div>
         </aside>}
