@@ -1,0 +1,30 @@
+{
+  "name": "默认公众号风格",
+  "order": 0,
+  "swatch": "#245b49",
+  "styles": {
+    "container": "max-width: 660px; margin: 0 auto; padding: 30px 32px 40px; font-family: system-ui, \"PingFang SC\", sans-serif; font-size: 16px; line-height: 1.85; color: #282720; background-color: #ffffff;",
+    "h1": "font-size: 32px; font-weight: 750; color: #231e18; line-height: 1.35; margin: 0 0 18px; padding-bottom: 13px; border-bottom: 3px solid #245b49; font-family: Georgia, \"Songti SC\", \"Noto Serif CJK SC\", SimSun, serif;",
+    "h2": "font-size: 24px; font-weight: 700; color: #245b49; line-height: 1.45; margin: 25px 0 10px; font-family: Georgia, \"Songti SC\", \"Noto Serif CJK SC\", SimSun, serif;",
+    "h3": "font-size: 19px; line-height: 1.5; color: #245b49; margin: 22px 0 9px;",
+    "h4": "font-size: 18px; font-weight: 600; color: #34495e !important; line-height: 1.4 !important; margin: 20px 0 10px;",
+    "h5": "font-size: 17px; font-weight: 600; color: #34495e !important; line-height: 1.4 !important; margin: 18px 0 9px;",
+    "h6": "font-size: 16px; font-weight: 600; color: #34495e !important; line-height: 1.4 !important; margin: 16px 0 8px;",
+    "p": "margin: 13px 0; line-height: 1.85;",
+    "strong": "font-weight: 700; color: #245b49;",
+    "em": "font-style: italic;",
+    "a": "color: #245b49; text-decoration: underline;",
+    "ul": "margin: 12px 0; padding-left: 24px;",
+    "ol": "margin: 12px 0; padding-left: 24px;",
+    "li": "margin: 3px 0; line-height: 1.85;",
+    "blockquote": "margin: 16px 0; padding: 5px 17px; background-color: #eef2e9; border-left: 3px solid #739376; border-radius: 4px; color: #365843;",
+    "code": "font-family: \"SF Mono\", Menlo, monospace; font-size: 13px; padding: 2px 5px; color: #245b49; background-color: #f4f2ee; border-radius: 3px;",
+    "pre": "margin: 18px 0; padding: 14px 16px; background-color: #f4f2ee; border: 1px solid #e5e0d8; border-radius: 6px; color: #292922; line-height: 1.65;",
+    "hr": "margin: 32px 0; border: none; border-top: 1px solid #e0e0e0;",
+    "img": "max-width: 100%; max-height: 600px !important; height: auto; display: block; margin: 20px auto; border-radius: 8px;",
+    "table": "width: 100%; margin: 20px 0; border-collapse: collapse; font-size: 15px;",
+    "th": "background-color: #f0f0f0 !important; padding: 10px; text-align: left; border: 1px solid #e0e0e0; font-weight: 600;",
+    "td": "padding: 10px; border: 1px solid #e0e0e0;",
+    "tr": "border-bottom: 1px solid #e0e0e0;"
+  }
+}
