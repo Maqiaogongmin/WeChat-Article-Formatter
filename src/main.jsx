@@ -2,11 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Bold, Check, ChevronDown, Copy, FilePlus2, Heading2, History, Image, Italic,
-  Link, Monitor, SlidersHorizontal, Smartphone, Star, Trash2, Upload, X
+  Link, Monitor, Moon, SlidersHorizontal, Smartphone, Star, Sun, Trash2, Upload, X
 } from 'lucide-react';
 import { Editor, insertText } from './Editor.jsx';
 import { ThemeDialog } from './ThemeDialog.jsx';
-import { copyArticle, copyForX, imageMarkdown, isGif, matchLocalImages, renderArticle, richTextToMarkdown } from './article.js';
+import { copyArticle, copyForX, darkPreviewHtml, imageMarkdown, isGif, matchLocalImages, renderArticle, richTextToMarkdown } from './article.js';
 import { storeImages } from './images.js';
 import sample from './sample.js';
 import './style.css';
@@ -27,6 +27,7 @@ function readView() {
   return {
     themes: Object.hasOwn(tabs, tab) ? tab : 'all',
     preview: params.get('preview') === 'phone' ? 'phone' : 'desktop',
+    darkPreview: params.get('appearance') === 'dark',
     pane: params.get('pane') === 'preview' ? 'preview' : 'source',
     themeOpen: params.get('panel') === 'themes'
   };
@@ -65,7 +66,7 @@ function App() {
   const [favorites, setFavorites] = useState(() => stored.favorites || []);
   const [loadedLibrary, setLibrary] = useState(null);
   const [split, setSplit] = useState(43);
-  const [{ themes: tab, preview: view, pane: mobilePane, themeOpen }, setViewOptions] = useState(readView);
+  const [{ themes: tab, preview: view, pane: mobilePane, themeOpen, darkPreview }, setViewOptions] = useState(readView);
   const [themeLimit, setThemeLimit] = useState(visibleRows);
   const [historyLimit, setHistoryLimit] = useState(visibleRows);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -342,6 +343,10 @@ function App() {
   const activeId = studio?.source.id || current.id;
   const ready = Boolean(draft.text.trim() && rendered?.text === draft.text && rendered.theme === active && !copying);
   const hasGif = rendered && [...rendered.article.querySelectorAll('img')].some(isGif);
+  const previewHtml = useMemo(() => {
+    if (!rendered) return '';
+    return darkPreview ? darkPreviewHtml(rendered.article) : rendered.html;
+  }, [darkPreview, rendered]);
 
   return <div className="shell">
     <header className="topbar">
@@ -372,6 +377,11 @@ function App() {
             </div>
           </details>
         </div>
+        <button className="icon-btn preview-appearance" aria-label="深色预览" aria-pressed={darkPreview}
+          title={darkPreview ? '切换到浅色预览' : '切换到深色预览'}
+          onClick={() => updateView({ appearance: darkPreview ? null : 'dark', pane: 'preview' })}>
+          {darkPreview ? <Sun size={17} /> : <Moon size={17} />}
+        </button>
       </div>
       <input ref={mdInput} type="file" accept=".md,.markdown,text/markdown" aria-label="导入 Markdown 文件" hidden onChange={e => {
         const file = e.target.files?.[0];
@@ -469,7 +479,7 @@ function App() {
           e.preventDefault();
           resizePanels(widths[e.key]);
         }} />
-      <section className="preview-pane" aria-label="公众号预览区">
+      <section className={'preview-pane' + (darkPreview ? ' dark-preview' : '')} aria-label="公众号预览区">
         {rendered?.missing > 0 && <div className="missing-images">
           <span>{rendered.missing} 张图片待导入</span>
           <button className="text-btn" onClick={() => imageInput.current.click()}>选择图片</button>
@@ -477,7 +487,7 @@ function App() {
         <div className="preview-scroll">
           <div className={'paper ' + view}>
             {draft.text.trim()
-              ? <div className="article" dangerouslySetInnerHTML={{ __html: rendered?.html || '' }} />
+              ? <div className="article" dangerouslySetInnerHTML={{ __html: previewHtml }} />
               : <p className="article-empty">输入或导入 Markdown 后即可预览。</p>}
           </div>
         </div>

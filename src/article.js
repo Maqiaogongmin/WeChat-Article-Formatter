@@ -227,6 +227,27 @@ export async function renderArticle(markdown, theme) {
   return { article, missing: needsImages.filter(Boolean).length };
 }
 
+export function darkPreviewHtml(article) {
+  const preview = article.cloneNode(true);
+  for (const node of [preview, ...preview.querySelectorAll('[style]')]) {
+    const { style } = node;
+    for (const property of [...style]) {
+      if (property !== 'color' && !property.endsWith('-color')) continue;
+      const color = style.getPropertyValue(property);
+      const lightness = property === 'background-color'
+        ? 'clamp(0.16, calc(l * 0.28), 0.30)'
+        : property.startsWith('border-')
+          ? 'clamp(0.30, calc(0.72 - l * 0.42), 0.63)'
+          : 'max(l, calc(0.98 - l * 0.46), 0.70)';
+      const mapped = `oklch(from ${color} ${lightness} min(c, 0.14) h)`;
+      if (CSS.supports('color', mapped)) {
+        style.setProperty(property, mapped, style.getPropertyPriority(property));
+      }
+    }
+  }
+  return preview.outerHTML;
+}
+
 export function isGif(image) {
   const src = image.getAttribute('src') || '';
   return /^data:image\/gif[;,]/i.test(src) || /\.gif(?:[?#]|$)/i.test(src);
