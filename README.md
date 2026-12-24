@@ -24,6 +24,8 @@ npm start
 
 ## 让智能体制作主题
 
+点击文笺首页顶部的「AI 技能 · 复制口令」，把 GitHub 技能地址和安装要求粘贴给智能体。安装后即可调用 [`wenjian-theme-manager` 技能](.agents/skills/wenjian-theme-manager/SKILL.md) 设计和管理主题。
+
 「我的」中已附带一套可修改的 [研究笔记](themes/custom/custom-research-notes.json)。也可以复制 [内置默认主题](themes/builtin/wechat-default.json) 到 `themes/custom/custom-你的英文主题名.json`，修改 `name`、`swatch` 和需要调整的 `styles`。文件名只用小写英文、数字和连字符，以 `custom-` 起头。可用元素在 [src/theme.js](src/theme.js) 的 `slots` 中定义，也和界面下拉选项一致。每个值是一段 CSS 声明，例如：
 
 ```json

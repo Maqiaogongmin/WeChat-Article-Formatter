@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Bold, Check, ChevronDown, Copy, FilePlus2, Heading2, History, Image, Italic,
-  Link, Monitor, Plus, SlidersHorizontal, Smartphone, Star, Trash2, Upload, X
+  Link, Monitor, Plus, SlidersHorizontal, Smartphone, Sparkles, Star, Trash2, Upload, X
 } from 'lucide-react';
 import { Editor, insertText } from './Editor.jsx';
 import { ThemeDialog } from './ThemeDialog.jsx';
@@ -15,6 +15,7 @@ const defaultTheme = 'wechat-default';
 const emptyTheme = { id: defaultTheme, name: '默认主题', swatch: '#245b49', styles: {} };
 const storageKey = 'wenjian.workspace';
 const tabs = { all: '全部', favorites: '收藏', custom: '我的' };
+const skillLocation = 'https://github.com/Maqiaogongmin/WeChat-Article-Formatter/tree/main/.agents/skills/wenjian-theme-manager';
 function titleOf(text) {
   const lines = text.split('\n').map(line => line.trim()).filter(Boolean);
   const title = lines.find(line => /^#\s/.test(line))
@@ -288,6 +289,15 @@ function App() {
     }
   }
 
+  async function copySkill() {
+    try {
+      await navigator.clipboard.writeText(`请从以下 GitHub 地址安装技能，仅安装该技能目录，保留 SKILL.md 和目录结构。安装后确认技能可调用。\n${skillLocation}`);
+      announce('已复制技能安装口令，请粘贴给智能体');
+    } catch {
+      announce('复制失败，请允许当前页面访问剪贴板后重试', true);
+    }
+  }
+
   const filteredThemes = useMemo(() => library.themes.filter(theme =>
     tab === 'all' || (tab === 'favorites' ? favorites.includes(theme.id) : theme.custom)
   ), [library.themes, tab, favorites]);
@@ -299,6 +309,7 @@ function App() {
   return <div className="shell">
     <header className="topbar">
       <div className="brand"><span className="brand-mark" aria-hidden="true">文</span><strong>文笺</strong><span className="brand-caption">公众号排版器</span></div>
+      <button className="btn skill-btn" onClick={copySkill}><Sparkles size={15} aria-hidden="true" /><strong>AI 技能</strong><span>复制口令</span></button>
       <div className="top-actions">
         <button className="btn top-secondary" onClick={() => openArticle(makeDraft('', current.id))}><FilePlus2 size={17} /><span>新建</span></button>
         <button className="btn top-secondary" onClick={() => mdInput.current.click()}><Upload size={17} /><span>导入 Markdown</span></button>
