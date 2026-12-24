@@ -4,7 +4,7 @@
 
 ## 在线使用
 
-打开 [wenjian.limare.app](https://wenjian.limare.app/)，即可使用 20 套内置主题。稿件、图片、收藏和自定义主题保存在当前浏览器，可导出主题 JSON 带到另一台设备。
+打开 [wenjian.limare.app](https://wenjian.limare.app/)，即可使用 25 套内置主题。稿件、图片、收藏和自定义主题保存在当前浏览器，可导出主题 JSON 带到另一台设备。
 
 ## 本地运行
 
