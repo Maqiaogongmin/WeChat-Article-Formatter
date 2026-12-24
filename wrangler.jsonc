@@ -1,0 +1,8 @@
+{
+  "name": "wenjian",
+  "compatibility_date": "2026-12-24",
+  "assets": { "directory": "./dist" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "wenjian.limare.app", "custom_domain": true }]
+}

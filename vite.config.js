@@ -4,7 +4,7 @@ import { readdir, readFile, mkdir, writeFile, rename, unlink } from 'node:fs/pro
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { validateTheme } from './src/theme.js';
+import { themeLibrary, validateTheme } from './src/theme.js';
 
 const library = fileURLToPath(new URL('./themes', import.meta.url));
 const custom = join(library, 'custom');
@@ -37,16 +37,16 @@ async function themeApi(req, res, next) {
     await mkdir(custom, { recursive: true });
     if (path === '/api/themes' && req.method === 'GET') {
       const themes = (await Promise.all([loadThemes('builtin'), loadThemes('custom')])).flat();
-      return reply(200, {
-        themes: themes.filter(theme => !theme.error).sort((a, b) =>
-          Number(a.custom) - Number(b.custom) || (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name, 'zh')),
-        errors: themes.flatMap(theme => theme.error ? [theme.error] : [])
-      });
+      return reply(200, themeLibrary(themes));
     }
 
     const match = path.match(/^\/api\/themes\/(custom-[a-z0-9][a-z0-9-]*)$/);
     if (!match) return reply(404, { error: '没有这个自定义主题' });
     const [, id] = match;
+    const builtinFiles = await readdir(join(library, 'builtin'));
+    if (builtinFiles.includes(id + '.json')) {
+      return reply(409, { error: '内置主题只能另存为自定义主题' });
+    }
     const target = join(custom, id + '.json');
     if (req.method === 'DELETE') {
       await unlink(target);
@@ -73,7 +73,7 @@ async function themeApi(req, res, next) {
   }
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   build: {
     rolldownOptions: {
       output: {
@@ -103,7 +103,13 @@ export default defineConfig({
       },
       configurePreviewServer(server) {
         server.middlewares.use(themeApi);
+      },
+      async generateBundle() {
+        if (mode !== 'cloudflare') return;
+        const library = themeLibrary(await loadThemes('builtin'));
+        if (library.errors.length) this.error(library.errors.join('\n'));
+        this.emitFile({ type: 'asset', fileName: 'builtin-themes.json', source: JSON.stringify(library) });
       }
     }
   ]
-});
+}));

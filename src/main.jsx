@@ -8,6 +8,7 @@ import { Editor, insertText } from './Editor.jsx';
 import { ThemeDialog } from './ThemeDialog.jsx';
 import { copyArticle, copyForX, darkPreviewHtml, imageMarkdown, isGif, matchLocalImages, renderArticle, richTextToMarkdown } from './article.js';
 import { storeImages } from './images.js';
+import { deleteTheme, listThemes, putTheme } from './theme-store.js';
 import sample from './sample.js';
 import './style.css';
 
@@ -50,13 +51,6 @@ function readWorkspace() {
 
 function makeDraft(text = '', theme = defaultTheme, demo = false) {
   return { id: crypto.randomUUID(), text, theme, demo, updated: Date.now() };
-}
-
-async function themeRequest(path = '', options) {
-  const response = await fetch('/api/themes' + path, options);
-  const value = await response.json();
-  if (!response.ok) throw new Error(value.error || '主题读取失败');
-  return value;
 }
 
 function App() {
@@ -109,10 +103,10 @@ function App() {
 
   const refreshThemes = useCallback(async () => {
     try {
-      setLibrary(await themeRequest());
+      setLibrary(await listThemes());
     } catch {
       setLibrary(previous => previous ?? initialLibrary);
-      announce('主题库连接失败，请检查本地服务', true);
+      announce('主题库读取失败，请刷新页面重试', true);
     }
   }, [announce]);
 
@@ -212,11 +206,7 @@ function App() {
 
   async function saveTheme(value, asCopy) {
     const id = asCopy ? 'custom-' + crypto.randomUUID() : studio.source.id;
-    const saved = await themeRequest('/' + id, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(value)
-    });
+    const saved = await putTheme(id, value);
     setLibrary(previous => ({
       ...previous,
       themes: [...previous.themes.filter(theme => theme.id !== id), saved]
@@ -228,7 +218,7 @@ function App() {
 
   async function removeTheme() {
     const { id } = studio.source;
-    await themeRequest('/' + id, { method: 'DELETE' });
+    await deleteTheme(id);
     setLibrary(previous => ({ ...previous, themes: previous.themes.filter(theme => theme.id !== id) }));
     setFavorites(values => values.filter(value => value !== id));
     selectTheme(defaultTheme);

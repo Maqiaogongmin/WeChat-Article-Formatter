@@ -6,6 +6,7 @@
   "scripts": {
     "start": "vite --host 127.0.0.1 --port 4177 --strictPort",
     "build": "vite build",
+    "build:cloudflare": "vite build --mode cloudflare",
     "preview": "vite preview --host 127.0.0.1 --port 4177 --strictPort"
   },
   "dependencies": {

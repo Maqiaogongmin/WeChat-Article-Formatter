@@ -28,3 +28,11 @@ export function validateTheme(value) {
     styles: value.styles
   };
 }
+
+export function themeLibrary(entries) {
+  return {
+    themes: entries.filter(theme => !theme.error).sort((a, b) =>
+      Number(a.custom) - Number(b.custom) || (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name, 'zh')),
+    errors: entries.flatMap(theme => theme.error ? [theme.error] : [])
+  };
+}
