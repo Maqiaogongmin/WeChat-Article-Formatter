@@ -20,11 +20,11 @@ npm start
 - 复制结果包含内联 CSS 和本地图片数据。允许跨域读取的网络图片会一并嵌入，其他网络图片保留原地址。微信公众号后台会处理粘贴的 HTML，发布前可以在公众号后台预览。
 - 公众号复制会移除背景和边框渐变，同时保留已设置的纯色底色。制作主题时可直接使用 `background-color` 设置文章、引用和表格的底色。
 - 含有 GIF 时可以选择是否一起复制。「复制到 X」提供 X Articles 使用的简化富文本。
-- 选择主题后打开「调整主题」。可以调整主色、正文大小和行距，也可以逐个元素编辑 CSS，实时预览后存为自己的主题。
+- 点击预览上方的当前主题名称，打开主题库，再选择「调整主题」。可以调整主色、正文大小和行距，也可以逐个元素编辑 CSS，实时预览后存为自己的主题。
 
 ## 让智能体制作主题
 
-点击文笺首页顶部的「AI 技能 · 复制口令」，把 GitHub 技能地址和安装要求粘贴给智能体。安装后即可调用 [`wenjian-theme-manager` 技能](.agents/skills/wenjian-theme-manager/SKILL.md) 设计和管理主题。
+点击文笺首页顶部的「复制 AI 技能口令」，把 GitHub 技能地址和安装要求粘贴给智能体。安装后即可调用 [`wenjian-theme-manager` 技能](.agents/skills/wenjian-theme-manager/SKILL.md) 设计和管理主题。
 
 「我的」中已附带一套可修改的 [研究笔记](themes/custom/custom-research-notes.json)。也可以复制 [内置默认主题](themes/builtin/wechat-default.json) 到 `themes/custom/custom-你的英文主题名.json`，修改 `name`、`swatch` 和需要调整的 `styles`。文件名只用小写英文、数字和连字符，以 `custom-` 起头。可用元素在 [src/theme.js](src/theme.js) 的 `slots` 中定义，也和界面下拉选项一致。每个值是一段 CSS 声明，例如：
 

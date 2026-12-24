@@ -87,8 +87,8 @@ export function ThemeDialog({ source, draft, onDraft, onClose, onSave, onDelete,
   }
 
   return <aside className="theme-dialog" aria-label="主题调整">
-    <header className="drawer-head">
-      <div><h2>{source.custom ? '编辑主题' : '制作主题'}</h2><p>基于「{source.name}」 · 实时预览</p></div>
+    <header className="pane-head">
+      <h2>调整主题</h2>
       <button className="icon-btn" onClick={onClose} aria-label="关闭主题调整"><X size={19} /></button>
     </header>
     <div className="theme-fields">
@@ -110,7 +110,7 @@ export function ThemeDialog({ source, draft, onDraft, onClose, onSave, onDelete,
         <button className="text-btn" onClick={() => update({ swatch: source.swatch, styles: source.styles })}>重置样式</button>
       </div>
       <label>排版元素<select value={slot} onChange={e => setSlot(e.target.value)}>
-        {Object.entries(slots).map(([selector, name]) => <option value={selector} key={selector}>{name} · {selector}</option>)}
+        {Object.entries(slots).map(([selector, name]) => <option value={selector} key={selector}>{name}</option>)}
       </select></label>
       <label>CSS 样式<textarea rows={7} spellCheck={false} placeholder="例如 color: #245b49;" value={draft.styles[slot] ?? ''}
         onChange={e => update({ styles: { ...draft.styles, [slot]: e.target.value } })} /></label>
